@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>1984 Symbol Archive</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      background:#050505;
+      color:white;
+      font-family:'Orbitron', sans-serif;
+      overflow-x:hidden;
+      min-height:100vh;
+      position:relative;
+    }
+
+    /* 배경 노이즈 */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:url("https://www.transparenttextures.com/patterns/asfalt-dark.png");
+      opacity:0.15;
+      pointer-events:none;
+    }
+
+    /* CRT 스캔라인 */
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:linear-gradient(
+        rgba(255,255,255,0.03) 50%,
+        transparent 50%
+      );
+      background-size:100% 4px;
+      pointer-events:none;
+      opacity:0.15;
+    }
+
+    header{
+      text-align:center;
+      padding-top:80px;
+    }
+
+    .title{
+      font-size:4rem;
+      letter-spacing:8px;
+      color:#ffffff;
+      text-shadow:
+        0 0 10px #ff0000,
+        0 0 20px #ff0000;
+      animation:flicker 3s infinite;
+    }
+
+    .subtitle{
+      margin-top:20px;
+      color:#999;
+      font-size:1rem;
+      letter-spacing:3px;
+    }
+
+    .quote{
+      margin-top:40px;
+      color:#ff3b3b;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      font-size:0.9rem;
+      opacity:0.8;
+    }
+
+    .card-section{
+      width:90%;
+      max-width:1200px;
+      margin:100px auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      height:260px;
+      border:1px solid rgba(255,255,255,0.15);
+      background:rgba(255,255,255,0.03);
+      backdrop-filter:blur(3px);
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      cursor:pointer;
+      transition:0.35s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,0,0,0.2),
+        transparent
+      );
+      transform:translateX(-100%);
+      transition:0.6s;
+    }
+
+    .card:hover::before{
+      transform:translateX(100%);
+    }
+
+    .card:hover{
+      transform:translateY(-10px) scale(1.03);
+      border-color:#ff2a2a;
+      box-shadow:
+        0 0 20px rgba(255,0,0,0.4),
+        0 0 40px rgba(255,0,0,0.2);
+    }
+
+    .card h2{
+      font-size:1.3rem;
+      letter-spacing:2px;
+      z-index:2;
+    }
+
+    .footer{
+      text-align:center;
+      color:#555;
+      padding:50px 0;
+      font-size:0.8rem;
+      letter-spacing:2px;
+    }
+
+    @keyframes flicker{
+      0%{opacity:1;}
+      2%{opacity:0.7;}
+      4%{opacity:1;}
+      8%{opacity:0.8;}
+      70%{opacity:1;}
+      72%{opacity:0.6;}
+      100%{opacity:1;}
+    }
+
+    @media(max-width:700px){
+      .title{
+        font-size:2.5rem;
+      }
+
+      .card{
+        height:200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 class="title glitch typing" id="secretTrigger">
+  1984 SYMBOL ARCHIVE
+</h1>
+
+    <p class="subtitle">
+      BIG BROTHER IS WATCHING YOU
+    </p>
+
+    <div class="quote">
+      <span>WAR IS PEACE</span>
+      <span>FREEDOM IS SLAVERY</span>
+      <span>IGNORANCE IS STRENGTH</span>
+    </div>
+  </header>
+
+  <section class="card-section" id="cardSection"></section>
+
+  <div class="footer">
+    제목을 5번 클릭해보세요
+  </div>
+
+  <div class="source-box">
+
+  <h2>REFERENCE</h2>
+
+  <a href="https://gutenberg.net.au/ebooks01/0100021.txt" target="_blank">
+    1984 전체 원문
+  </a>
+
+  <a href="https://www.youtube.com/watch?v=SqvfGkUW9j0" target="_blank">
+    1984 줄거리 요약
+  </a>
+
+</div>
+
+  <script>
+  const pages = {
+    "WINSTON" : "winston.html",
+    "BIG BROTHER": "bigbrother.html",
+    "TELESCREEN": "telescreen.html",
+    "NEWSPEAK": "newspeak.html",
+    "DOUBLETHINK": "doublethink.html",
+    "JULIA": "julia.html",
+    "OBRIEN": "obrien.html",
+    "WAR": "war.html",
+    "THE BOOK": "book.html"
+  };
+
+  const cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    card.addEventListener("click", () => {
+
+      const title = card.innerText.trim();
+
+      location.href = pages[title];
+
+    });
+  });
+</script>
+<script src="script.js"></script>
+</body>
+</html>
